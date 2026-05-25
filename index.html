@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نورث | Nourth - ساعة الأرض</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #000;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            overflow: hidden;
+        }
+        #earth {
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            animation: rotate 120s linear infinite;
+        }
+        @keyframes rotate {
+            from { transform: scale(1.05) rotate(0deg); }
+            to { transform: scale(1.05) rotate(360deg); }
+        }
+        #panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        #time {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+        #date {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        #timezone {
+            font-size: 0.9rem;
+            color: #4dabf7;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+        #timezone:hover { color: #74c0fc; }
+        @media (max-width: 600px) {
+            #panel { top: 15px; left: 15px; right: 15px; padding: 12px 20px; }
+            #time { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <img id="earth" src="https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57723/globe_west_2048.jpg" alt="Earth">
+    
+    <div id="panel">
+        <div id="time"></div>
+        <div id="date"></div>
+        <div id="timezone">اضغط للتبديل</div>
+    </div>
+
+    <script>
+        let useUTC = true;
+        
+        function updateClock() {
+            const now = new Date();
+            
+            if (useUTC) {
+                const hours = now.getUTCHours().toString().padStart(2, '0');
+                const minutes = now.getUTCMinutes().toString().padStart(2, '0');
+                const seconds = now.getUTCSeconds().toString().padStart(2, '0');
+                document.getElementById('time').textContent = `${hours}:${minutes}:${seconds}`;
+                document.getElementById('timezone').textContent = 'التوقيت العالمي UTC';
+            } else {
+                const hours = now.getHours().toString().padStart(2, '0');
+                const minutes = now.getMinutes().toString().padStart(2, '0');
+                const seconds = now.getSeconds().toString().padStart(2, '0');
+                document.getElementById('time').textContent = `${hours}:${minutes}:${seconds}`;
+                document.getElementById('timezone').textContent = 'توقيت المغرب';
+            }
+            
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('date').textContent = now.toLocaleDateString('ar-SA', options);
+        }
+        
+        document.getElementById('timezone').addEventListener('click', () => {
+            useUTC = !useUTC;
+            updateClock();
+        });
+        
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>
